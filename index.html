@@ -841,8 +841,13 @@ function parseNumber(value) {
 
 function parseQrText(text) {
   const parts = String(text || '')
+    .trim()
     .split('|')
     .map(value => value.trim());
+
+  while (parts.length && parts[parts.length - 1] === '') {
+    parts.pop();
+  }
 
   const names = [
     'Mã sơ đồ',
@@ -854,7 +859,7 @@ function parseQrText(text) {
 
   if (parts.length !== 5) {
     throw new Error(
-      'QR phải có đúng 5 trường: Mã sơ đồ | Ký hiệu cuộn | Định lượng | Khổ | Ký hiệu.'
+      'QR phải có đủ 5 trường: Mã sơ đồ | Ký hiệu cuộn | Định lượng | Khổ | Ký hiệu.'
     );
   }
 
