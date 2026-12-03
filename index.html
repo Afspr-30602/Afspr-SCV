@@ -840,8 +840,12 @@ function parseNumber(value) {
 }
 
 function parseQrText(text) {
-  const parts = String(text || '')
-    .trim()
+  const rawText = String(text === undefined || text === null ? '' : text)
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n')
+    .trim();
+
+  const parts = rawText
     .split('|')
     .map(value => value.trim());
 
@@ -859,13 +863,17 @@ function parseQrText(text) {
 
   if (parts.length !== 5) {
     throw new Error(
-      'QR phải có đủ 5 trường: Mã sơ đồ | Ký hiệu cuộn | Định lượng | Khổ | Ký hiệu.'
+      'QR đọc được ' + parts.length + ' trường, yêu cầu đúng 5 trường. ' +
+      'Nội dung camera đọc: ' + JSON.stringify(rawText)
     );
   }
 
   parts.forEach((value, index) => {
     if (!value) {
-      throw new Error('QR thiếu trường ' + names[index] + '.');
+      throw new Error(
+        'QR thiếu trường ' + names[index] + '. Nội dung camera đọc: ' +
+        JSON.stringify(rawText)
+      );
     }
   });
 
@@ -1036,6 +1044,7 @@ function onScanSuccess(decodedText) {
     data = parseQrText(decodedText);
   } catch (error) {
     setStatus(error.message, 'error');
+    console.error('QR decode raw text:', JSON.stringify(String(decodedText)));
     return;
   }
 
