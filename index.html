@@ -722,7 +722,7 @@ button, input, textarea {
         </label>
         <input id="khoiLuongCuon" type="text" inputmode="decimal"
           autocomplete="off" placeholder="Nhập khối lượng cuộn sau chạy">
-        <p class="input-note">Bắt buộc · Nhập số từ 0 trở lên</p>
+        <p class="input-note">Bắt buộc · Giá trị tối thiểu là 0</p>
       </div>
 
       <div class="field">
@@ -1058,7 +1058,7 @@ function onScanSuccess(decodedText) {
   lockMessage.hidden = false;
   saveButton.disabled = false;
 
-  setStatus('Đã đọc mã QR thành công. Vui lòng nhập khối lượng cuộn.');
+  setStatus('Đã đọc mã QR thành công. Vui lòng nhập khối lượng cuộn sau chạy.');
 
   stopScanner();
 }
