@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -717,11 +718,11 @@ button, input, textarea {
 
       <div class="field">
         <label for="khoiLuongCuon">
-          KHỐI LƯỢNG CUỘN <span class="required">*</span>
+          KHỐI LƯỢNG CUỘN SAU CHẠY <span class="required">*</span>
         </label>
         <input id="khoiLuongCuon" type="text" inputmode="decimal"
-          autocomplete="off" placeholder="Nhập khối lượng cuộn">
-        <p class="input-note">Bắt buộc · Chỉ nhập số lớn hơn 0</p>
+          autocomplete="off" placeholder="Nhập khối lượng cuộn sau chạy">
+        <p class="input-note">Bắt buộc · Nhập số từ 0 trở lên</p>
       </div>
 
       <div class="field">
@@ -834,7 +835,7 @@ function parseNumber(value) {
 
   const number = Number(normalized);
 
-  return Number.isFinite(number) && number > 0
+  return Number.isFinite(number) && number >= 0
     ? number
     : null;
 }
@@ -1200,7 +1201,7 @@ async function saveData() {
 
   if (khoiLuong === null) {
     fields.khoiLuongCuon.focus();
-    setStatus('Khối lượng cuộn phải là số lớn hơn 0.', 'error');
+    setStatus('Khối lượng cuộn sau chạy phải là số từ 0 trở lên.', 'error');
     return;
   }
 
