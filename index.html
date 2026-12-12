@@ -897,8 +897,8 @@ button, input, textarea {
         </div>
 
         <div class="field">
-          <label for="kyHieuCuon">KÝ HIỆU CUỘN</label>
-          <input id="kyHieuCuon" type="text" readonly placeholder="Chờ quét QR">
+          <label for="soKgDauCuon">SỐ KG ĐẦU CUỘN / KÝ HIỆU CUỘN</label>
+          <input id="soKgDauCuon" type="text" readonly placeholder="Chờ quét QR">
         </div>
 
         <div class="field">
@@ -1031,7 +1031,7 @@ const noteKhoiLuongCuon = document.getElementById('noteKhoiLuongCuon');
 
 const fields = {
   maSoDo: document.getElementById('maSoDo'),
-  kyHieuCuon: document.getElementById('kyHieuCuon'),
+  soKgDauCuon: document.getElementById('soKgDauCuon'),
   dinhLuong: document.getElementById('dinhLuong'),
   kho: document.getElementById('kho'),
   kyHieu: document.getElementById('kyHieu'),
@@ -1161,7 +1161,7 @@ function parseQrText(text) {
 
   const names = [
     'Mã sơ đồ',
-    'Ký hiệu cuộn',
+    'Số kg đầu cuộn / Ký hiệu cuộn',
     'Định lượng',
     'Khổ',
     'Ký hiệu'
@@ -1183,9 +1183,12 @@ function parseQrText(text) {
     }
   });
 
+  const parsedWeight = parseNumber(parts[1].replace(/kg$/i, ''), true);
+  const field2Value = parsedWeight !== null ? String(parsedWeight) : parts[1];
+
   return {
     maSoDo: parts[0],
-    kyHieuCuon: parts[1],
+    soKgDauCuon: field2Value,
     dinhLuong: parts[2],
     kho: parts[3],
     kyHieu: parts[4]
@@ -1194,7 +1197,7 @@ function parseQrText(text) {
 
 function fillQrFields(data) {
   fields.maSoDo.value = data.maSoDo;
-  fields.kyHieuCuon.value = data.kyHieuCuon;
+  fields.soKgDauCuon.value = data.soKgDauCuon;
   fields.dinhLuong.value = data.dinhLuong;
   fields.kho.value = data.kho;
   fields.kyHieu.value = data.kyHieu;
@@ -1400,7 +1403,10 @@ async function handleQrFileChange(event) {
 
   } catch (error) {
     const rawMsg = error && error.message ? String(error.message) : String(error || '');
-    if (rawMsg.startsWith('QR đọc được') || rawMsg.startsWith('QR thiếu trường')) {
+    if (
+      rawMsg.startsWith('QR đọc được') ||
+      rawMsg.startsWith('QR thiếu trường')
+    ) {
       setStatus(rawMsg, 'error');
     } else {
       setStatus(
@@ -1586,7 +1592,7 @@ async function saveData() {
     requestId: currentRequestId,
 
     maSoDo: qrData.maSoDo,
-    kyHieuCuon: qrData.kyHieuCuon,
+    soKgDauCuon: qrData.soKgDauCuon,
     dinhLuong: qrData.dinhLuong,
     kho: qrData.kho,
     kyHieu: qrData.kyHieu,
